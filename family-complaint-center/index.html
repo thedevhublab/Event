@@ -374,13 +374,26 @@
       const inputId = `input-${key}`;
       setControls(`<p class="question">${question}</p><p class="hint">${hint}</p><div class="field-row"><input id="${inputId}" type="text" maxlength="40" autocomplete="off" placeholder="여기에 입력해주세요"><button class="primary-btn" id="submitInput">다음</button></div>`);
       const input = document.getElementById(inputId);
+      const submitButton = document.getElementById('submitInput');
+      let isComposing = false;
+      let isSubmitted = false;
       const submit = () => {
+        if (isSubmitted) return;
         const value = input.value.trim();
         if (!value) { input.focus(); input.setAttribute('aria-invalid', 'true'); return; }
+        isSubmitted = true;
+        submitButton.disabled = true;
         input.removeAttribute('aria-invalid'); complaintDraft[key] = value; addBubble(value, 'user'); next(value);
       };
-      $('#submitInput').addEventListener('click', submit);
-      input.addEventListener('keydown', (event) => { if (event.key === 'Enter') submit(); });
+      submitButton.addEventListener('click', submit);
+      input.addEventListener('compositionstart', () => { isComposing = true; });
+      input.addEventListener('compositionend', () => { isComposing = false; });
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !isComposing && !event.isComposing && event.keyCode !== 229) {
+          event.preventDefault();
+          submit();
+        }
+      });
       input.focus();
     }
 
