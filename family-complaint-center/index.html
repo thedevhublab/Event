@@ -300,6 +300,7 @@
   <script>
     const STORAGE_KEY = 'familyCivilComplaints';
     const PROFILE_KEY = 'familyCivilProfile';
+    const BASE_WAITING_COUNT = 4;
     const loadingLines = [
       '피민원인의 변명을 분석 중입니다…',
       '가족 단톡방 기록을 검토 중입니다…',
@@ -331,6 +332,10 @@
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
     };
     const writeComplaints = (items) => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    const updateWaitingCount = () => {
+      const count = document.getElementById('waitingCount');
+      if (count) count.textContent = `${BASE_WAITING_COUNT + readComplaints().length}건`;
+    };
     const formatDate = (value) => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
     const generateId = () => `FAMILY-${Math.floor(1000 + Math.random() * 9000)}`;
     const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -413,6 +418,7 @@
     function completeComplaint() {
       const record = { id: generateId(), ...complaintDraft, status: '검토 중', result: null, createdAt: new Date().toISOString() };
       const complaints = readComplaints(); complaints.unshift(record); writeComplaints(complaints); activeComplaint = record;
+      updateWaitingCount();
       renderReceipt(record); showView('receipt');
     }
 
@@ -479,7 +485,7 @@
 
     document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
     bindActionButtons();
-    $('#waitingCount').textContent = `${randomInt(2, 14)}건`;
+    updateWaitingCount();
   </script>
 </body>
 </html>
