@@ -372,7 +372,8 @@
 
     function inputStep({ question, hint, key, next }) {
       const inputId = `input-${key}`;
-      setControls(`<p class="question">${question}</p><p class="hint">${hint}</p><div class="field-row"><input id="${inputId}" type="text" maxlength="40" autocomplete="off" placeholder="여기에 입력해주세요"><button class="primary-btn" id="submitInput">다음</button></div>`);
+      const hintMarkup = hint ? `<p class="hint">${hint}</p>` : '';
+      setControls(`<p class="question">${question}</p>${hintMarkup}<div class="field-row"><input id="${inputId}" type="text" maxlength="40" autocomplete="off" placeholder="여기에 입력해주세요"><button class="primary-btn" id="submitInput">다음</button></div>`);
       const input = document.getElementById(inputId);
       const submitButton = document.getElementById('submitInput');
       let isComposing = false;
@@ -415,7 +416,7 @@
           choiceStep({ question: '어떤 민원을 접수하시겠습니까?', choices: complaintChoices, next: (type) => {
             if (type === '기타') {
               addBubble('기타 민원을 선택하셨습니다. 직접 내용을 적어주세요.');
-              inputStep({ question: '민원 내용을 직접 입력해주세요.', hint: '가족끼리 웃을 수 있는 내용으로 적어주세요.', key: 'customType', next: (customType) => {
+              inputStep({ question: '민원 내용을 직접 입력해주세요.', hint: '', key: 'customType', next: (customType) => {
                 complaintDraft.type = customType; addBubble(customType, 'user'); askAnger();
               }});
             } else { complaintDraft.type = type; addBubble(type, 'user'); askAnger(); }
