@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 연말 감사 특별 경품 추첨</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            font-family: 'Malgun Gothic', sans-serif;
+            text-align: center;
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+            width: 360px;
+            border: 2px solid #ffd700;
+            z-index: 10;
+        }
+        h1 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+            word-break: keep-all;
+            margin-bottom: 20px;
+        }
+        /* 경품 슬롯 머신 스타일 */
+        .slot-box {
+            background: #ffffff;
+            color: #1a1a2e;
+            padding: 18px 10px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 15px 0;
+            border: 3px solid #ffaa00;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            min-height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .prize-list {
+            font-size: 0.85rem;
+            color: #ffd700;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            background: linear-gradient(to right, #ffd700, #ffaa00);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 1.5s infinite;
+            width: 100%;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .shake {
+            animation: shake 0.15s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-1deg); }
+            50% { transform: translate(-2px, 2px) rotate(1deg); }
+            75% { transform: translate(2px, -2px) rotate(0deg); }
+            100% { transform: translate(2px, 2px) rotate(0deg); }
+        }
+        .prize-box {
+            background: #fff;
+            color: #d32f2f;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            word-break: keep-all;
+            line-height: 1.5;
+        }
+        .small-note {
+            font-size: 0.85rem;
+            color: #ffeb3b;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="card" id="mainCard">
+        <h1 id="title">🎰 100% 당첨 행운의 룰렛 🎰</h1>
+        <p id="desc">감사 고객 특별 초청 이벤트!<br>버튼을 눌러 오늘의 경품을 추첨하세요.</p>
+        
+        <div id="slotContainer">
+            <div class="slot-box" id="slotText">🎁 경품 추첨 대기중...</div>
+            <div class="prize-list">
+                <strong>[오늘의 경품 라인업]</strong><br>
+                🥇 1등: 신세계 백화점 상품권 30만 원<br>
+                🥈 2등: 최고급 한우 선물세트<br>
+                🥉 3등: 스타벅스 기프티콘 5만 원권
+            </div>
+        </div>
+
+        <button class="btn" id="checkBtn" onclick="startReveal()">지금 경품 추첨하기 👉</button>
+    </div>
+
+    <script>
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        // 대기 화면에서 경품이 살짝씩 바뀌는 미리보기 효과
+        const previewPrizes = [
+            "🥇 신세계 상품권 30만 원",
+            "🥈 최고급 한우 선물세트",
+            "🥉 스타벅스 5만 원권",
+            "💎 특별 시크릿 보너스"
+        ];
+        let previewIdx = 0;
+        const slotText = document.getElementById('slotText');
+        const previewInterval = setInterval(() => {
+            slotText.innerText = previewPrizes[previewIdx];
+            previewIdx = (previewIdx + 1) % previewPrizes.length;
+        }, 800);
+
+        function playTone(freq, type, duration, delay = 0) {
+            setTimeout(() => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }, delay);
+        }
+
+        function playDramaticSound() {
+            audioCtx = new AudioContext();
+            for (let i = 0; i < 15; i++) {
+                playTone(150 + (i * 15), 'triangle', 0.1, i * 150);
+            }
+            setTimeout(() => {
+                playTone(523.25, 'square', 0.2, 0);
+                playTone(659.25, 'square', 0.2, 150);
+                playTone(783.99, 'square', 0.2, 300);
+                playTone(1046.50, 'square', 0.8, 450);
+            }, 2300);
+        }
+
+        function fireConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ffd700', '#00f5d4', '#00bbf9'];
+            const particles = [];
+
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.4
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+
+                    if (p.y < canvas.height) {
+                        active = true;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x, p.y, p.size, p.size);
+                    }
+                });
+
+                if (active) requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function startReveal() {
+            clearInterval(previewInterval);
+            const card = document.getElementById('mainCard');
+            const title = document.getElementById('title');
+            const desc = document.getElementById('desc');
+            const btn = document.getElementById('checkBtn');
+            const slotContainer = document.getElementById('slotContainer');
+
+            playDramaticSound();
+            btn.style.display = 'none';
+            card.classList.add('shake');
+            title.innerHTML = "경품 추첨 중... 🎰";
+            desc.innerHTML = "과연 어떤 경품이 뽑힐까요?!";
+
+            // 슬롯이 엄청 빠르게 돌아가는 효과
+            let fastIdx = 0;
+            const fastSpin = setInterval(() => {
+                slotText.innerText = previewPrizes[fastIdx];
+                fastIdx = (fastIdx + 1) % previewPrizes.length;
+            }, 60);
+
+            setTimeout(() => {
+                clearInterval(fastSpin);
+                card.classList.remove('shake');
+                slotContainer.style.display = 'none';
+                document.body.style.background = "linear-gradient(135deg, #ff416c, #ff4b2b)";
+                
+                fireConfetti();
+
+                title.innerHTML = "🎉 특별 당첨 축하!! 🎉";
+                desc.innerHTML = `
+                    엄마, 초특급 시크릿 경품에 당첨되셨습니다!
+                    <div class="prize-box">
+                        🎁 최종 당첨 경품 🎁<br>
+                        사랑하는 첫째 딸에게<br>
+                        '용돈 5만 원 쏠 수 있는 영광의 기회'
+                    </div>
+                    <div class="small-note">※ 당첨 즉시 계좌이체 의무가 발생합니다.<br>(거절 시 첫째 딸이 일주일간 삐짐)</div>
+                `;
+            }, 2300);
+        }
+    </script>
+
+</body>
+</html>
