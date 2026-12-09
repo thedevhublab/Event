@@ -412,7 +412,7 @@
     function startComplaint() {
       complaintDraft = {};
       $('#chatBody').innerHTML = '';
-      addBubble('안녕하세요.\n우리 집 공식 민원센터 공주 상담원입니다.\n민원 접수를 위해 몇 가지 질문에 답변해주세요.');
+      addBubble('안녕하세요.\n우리 집 공식 민원센터\n공주 상담원입니다.\n민원 접수를 위해 몇 가지 질문에 답변해주세요.');
       inputStep({ question: '민원인의 이름이나 별명을 입력해주세요.', hint: '예: 나, 수팔, 공주, 똥개', key: 'complainant', next: (value) => {
         saveProfile('complainant', value);
         addBubble('민원인 확인 완료. 다음은 피민원인 정보입니다.');
