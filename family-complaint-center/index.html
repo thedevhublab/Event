@@ -303,7 +303,6 @@
   <script>
     const STORAGE_KEY = 'familyCivilComplaints';
     const PROFILE_KEY = 'familyCivilProfile';
-    const BASE_WAITING_COUNT = 4;
     const loadingLines = [
       '피민원인의 변명을 분석 중입니다…',
       '가족 단톡방 기록을 검토 중입니다…',
@@ -337,7 +336,8 @@
     const writeComplaints = (items) => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     const updateWaitingCount = () => {
       const count = document.getElementById('waitingCount');
-      if (count) count.textContent = `${BASE_WAITING_COUNT + readComplaints().length}건`;
+      const waitingCount = readComplaints().filter((item) => item.status === '검토 중').length;
+      if (count) count.textContent = `${waitingCount}건`;
     };
     const formatDate = (value) => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
     const generateId = () => `FAMILY-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -444,6 +444,7 @@
       const decision = results[randomInt(0, results.length - 1)];
       const complaints = readComplaints().map((item) => item.id === activeComplaint.id ? { ...item, status: decision.stamp, result: decision } : item);
       writeComplaints(complaints); activeComplaint = complaints.find((item) => item.id === activeComplaint.id) || activeComplaint;
+      updateWaitingCount();
       $('#resultContent').innerHTML = `<article class="result-card"><div class="stamp" aria-label="결과 도장">${escapeText(decision.stamp)}</div><h2>${escapeText(decision.lines[0])}</h2><p>${escapeText(decision.lines[1] || '공식 검토 결과를 위와 같이 통지합니다.')}</p><p class="final-note">본 판결에 대한 최종 결정권은 공주에게 있습니다.</p><div class="button-row" style="justify-content:center;margin-top:22px"><button class="primary-btn" data-view="status">민원 현황 보기</button><button class="secondary-btn" data-action="new">새 민원 접수하기</button></div></article>`;
       document.querySelectorAll('#resultContent [data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
       bindActionButtons(); showView('result');
@@ -464,13 +465,13 @@
     function renderStats() {
       const items = readComplaints();
       const empty = !items.length;
-      const angerScore = empty ? randomInt(28, 68) : items.reduce((sum, item) => sum + (angerChoices.indexOf(item.anger) + 1), 0);
+      const angerScore = items.reduce((sum, item) => sum + (angerChoices.indexOf(item.anger) + 1), 0);
       const transferred = items.filter((item) => item.result?.stamp === '공주에게 이관').length;
       const cards = [
         ['가장 많이 신고된 피민원인', empty ? '아직 조사 중' : mostCommon(items, 'respondent', '아직 조사 중'), empty ? '용의자 특정 전 단계' : `${items.length}건의 기록을 분석함`],
-        ['가장 많이 접수된 민원 유형', empty ? '간식 관련 의혹' : mostCommon(items, 'type', '기록 없음'), empty ? '기본 통계 · 신뢰도 귀여움' : '가장 자주 등장한 사유'],
-        ['이번 주 총 킹받음 수치', `${angerScore}점`, empty ? '오늘의 평화 지수: 37%' : '낮을수록 평화로운 집'],
-        ['공주에게 이관된 사건 수', `${empty ? randomInt(1, 3) : transferred}건`, empty ? '공주 개입 필요성: 높음' : '최종 결정권자의 확인 대기']
+        ['가장 많이 접수된 민원 유형', empty ? '아직 접수 기록 없음' : mostCommon(items, 'type', '기록 없음'), empty ? '신고할 일이 없었던 평화로운 하루' : '가장 자주 등장한 사유'],
+        ['이번 주 총 킹받음 수치', `${angerScore}점`, empty ? '아직 계산할 기록 없음' : '낮을수록 평화로운 집'],
+        ['공주에게 이관된 사건 수', `${transferred}건`, empty ? '아직 이관된 사건 없음' : '최종 결정자의 확인 대기']
       ];
       $('#statsContent').innerHTML = `<div class="insight-grid">${cards.map(([label, value, note]) => `<article class="insight"><span class="insight-label">${escapeText(label)}</span><strong class="insight-value">${escapeText(value)}</strong><small>${escapeText(note)}</small></article>`).join('')}</div>`;
     }
