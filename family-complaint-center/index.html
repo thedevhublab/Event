@@ -1,21 +1,485 @@
-node:fs:483
-    return binding.readFileUtf8(path, stringToFlags(options.flag));
-                   ^
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="가족 구성원 간 가벼운 불편 사항을 장난스럽게 접수하는 우리 집 공식 민원센터">
+  <title>우리 집 공식 민원센터</title>
+  <style>
+    :root {
+      --navy: #152b4a;
+      --navy-2: #24486f;
+      --ink: #1f2933;
+      --muted: #667487;
+      --paper: #fffdf7;
+      --cream: #f4f0e7;
+      --line: #d9d4c8;
+      --red: #c94d45;
+      --red-dark: #9d3731;
+      --yellow: #f2c94c;
+      --green: #4f8068;
+      --shadow: 0 18px 40px rgba(21, 43, 74, .12);
+      --radius: 20px;
+    }
 
-Error: ENOENT: no such file or directory, open '/Users/jinseoyeong/Desktop/Web/event/family-complaint-center/index.html'
-    at Object.readFileSync (node:fs:483:20)
-    at [eval]:1:36
-    at runScriptInThisContext (node:internal/vm:219:10)
-    at node:internal/process/execution:451:12
-    at [eval]-wrapper:6:24
-    at runScriptInContext (node:internal/process/execution:449:60)
-    at evalFunction (node:internal/process/execution:283:30)
-    at evalTypeScript (node:internal/process/execution:295:3)
-    at node:internal/main/eval_string:71:3 {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'open',
-  path: '/Users/jinseoyeong/Desktop/Web/event/family-complaint-center/index.html'
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(242, 201, 76, .22), transparent 28rem),
+        linear-gradient(180deg, #faf8f1 0%, var(--cream) 100%);
+      font-family: Inter, Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
 
-Node.js v24.22.3
+    button, input { font: inherit; }
+    button, h1, h2, h3, p, span, strong, small, dt, dd { word-break: keep-all; overflow-wrap: break-word; }
+    button { touch-action: manipulation; }
+    button:focus-visible, input:focus-visible { outline: 3px solid rgba(242, 201, 76, .95); outline-offset: 3px; }
+    .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topline {
+      height: 8px;
+      background: repeating-linear-gradient(135deg, var(--red) 0 22px, var(--yellow) 22px 44px, var(--navy) 44px 66px);
+    }
+    header { padding: 28px 0 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand > div:last-child { min-width: 0; }
+    .seal {
+      display: grid; place-items: center; flex: 0 0 58px; width: 58px; height: 58px;
+      border: 3px solid var(--red); border-radius: 50%; color: var(--red); background: #fff8ec;
+      font-size: 27px; transform: rotate(-8deg); box-shadow: 3px 3px 0 rgba(201, 77, 69, .12);
+    }
+    .brand small { display: block; color: var(--red-dark); font-weight: 800; letter-spacing: .05em; }
+    .brand h1 { margin: 2px 0 0; color: var(--navy); font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.1; letter-spacing: -.05em; }
+    .official-chip { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.62); color: var(--muted); font-size: .78rem; white-space: nowrap; }
+
+    .main-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .nav-btn { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--navy); background: rgba(255,255,255,.68); cursor: pointer; font-weight: 750; transition: .2s ease; }
+    .nav-btn:hover, .nav-btn.active { color: #fff; background: var(--navy); border-color: var(--navy); transform: translateY(-1px); }
+
+    main { padding: 28px 0 70px; }
+    .view { display: none; animation: view-in .35s ease both; }
+    .view.active { display: block; }
+    @keyframes view-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; align-items: stretch; margin-bottom: 24px; }
+    .hero > * { min-width: 0; }
+    .hero-copy { padding: clamp(22px, 5vw, 48px); border-radius: var(--radius); color: #fff; background: var(--navy); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+    .hero-copy::after { content: "공주 결재 대기"; position: absolute; right: -18px; bottom: 24px; padding: 11px 20px; color: rgba(255,255,255,.15); border: 3px solid rgba(255,255,255,.13); border-radius: 8px; transform: rotate(-12deg); font-size: 1.1rem; font-weight: 900; }
+    .eyebrow { margin: 0 0 10px; color: var(--yellow); font-size: .82rem; font-weight: 850; letter-spacing: .12em; }
+    .hero p { position: relative; z-index: 1; max-width: 520px; margin: 18px 0 0; color: #dfe9f3; font-size: 1.05rem; }
+
+    .stats-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .section-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; color: var(--navy); font-size: .84rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .section-kicker span:last-child { color: var(--red); font-size: .78rem; letter-spacing: 0; text-transform: none; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { min-height: 116px; padding: 15px; border-radius: 14px; background: #f6f4ee; border: 1px solid #e9e4d9; }
+    .stat strong { display: block; margin-top: 10px; color: var(--navy); font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.15; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+
+    .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    .action-card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; color: var(--navy); background: var(--paper); text-align: left; cursor: pointer; box-shadow: 0 7px 0 rgba(21, 43, 74, .08); transition: .2s ease; }
+    .action-card:hover { transform: translateY(-3px); box-shadow: 0 10px 0 rgba(21, 43, 74, .08); }
+    .action-card .icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 15px; border-radius: 11px; color: #fff; background: var(--red); font-size: 1.2rem; }
+    .action-card:nth-child(2) .icon { background: var(--navy-2); }
+    .action-card:nth-child(3) .icon { color: var(--navy); background: var(--yellow); }
+    .action-card strong { display: block; font-size: 1rem; }
+    .action-card span { display: block; margin-top: 5px; color: var(--muted); font-size: .88rem; }
+
+    .panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .panel-head > div { min-width: 0; }
+    .panel-head h2 { margin: 0; color: var(--navy); font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: -.05em; }
+    .panel-head p { margin: 7px 0 0; color: var(--muted); }
+    .back-link { border: 0; padding: 4px 0; color: var(--navy-2); background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+
+    .chat-shell { max-width: 760px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #f7f5ef; }
+    .chat-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; color: #fff; background: var(--navy); }
+    .bot-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--navy); background: var(--yellow); font-weight: 900; }
+    .chat-top strong { display: block; font-size: .95rem; }
+    .chat-top span { display: block; color: #bdd1e5; font-size: .75rem; }
+    .chat-body { display: grid; gap: 17px; min-height: 250px; max-height: 58vh; padding: 22px 18px; overflow: auto; }
+    .bubble-row { display: flex; gap: 9px; align-items: flex-end; animation: bubble-in .3s ease both; }
+    .bubble-row.user { justify-content: flex-end; }
+    .bubble { max-width: min(88%, 580px); padding: 12px 15px; border-radius: 16px 16px 16px 4px; color: var(--ink); background: #fff; box-shadow: 0 3px 10px rgba(21,43,74,.07); white-space: pre-line; }
+    .user .bubble { border-radius: 16px 16px 4px 16px; color: #fff; background: var(--navy-2); }
+    .bubble-label { margin-bottom: 4px; color: var(--red); font-size: .72rem; font-weight: 850; }
+    .user .bubble-label { color: #dfe9f3; text-align: right; }
+    @keyframes bubble-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-controls { padding: 18px; border-top: 1px solid var(--line); background: #fffdf9; }
+    .question { margin: 0 0 11px; color: var(--navy); font-weight: 850; }
+    .hint { margin: 0 0 12px; color: var(--muted); font-size: .84rem; }
+    .field-row { display: flex; gap: 8px; }
+    input[type="text"] { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #c8c4ba; border-radius: 10px; color: var(--ink); background: #fff; }
+    .primary-btn, .secondary-btn { min-height: 48px; padding: 11px 17px; border-radius: 10px; cursor: pointer; font-weight: 850; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+    .primary-btn { border: 1px solid var(--red-dark); color: #fff; background: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
+    .secondary-btn { border: 1px solid var(--line); color: var(--navy); background: #fff; }
+    .primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); }
+    .primary-btn:active, .secondary-btn:active { transform: translateY(2px); box-shadow: none; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .choice-btn { min-height: 50px; padding: 11px 12px; border: 1px solid #d5d0c6; border-radius: 10px; color: var(--navy); background: #fff; cursor: pointer; text-align: left; font-weight: 750; transition: .18s ease; }
+    .choice-btn:hover { border-color: var(--red); color: var(--red-dark); background: #fff8f2; transform: translateY(-1px); }
+
+    .receipt { max-width: 720px; margin: 0 auto; padding: 28px; border: 1px solid var(--line); background: #fffdf7; position: relative; }
+    .receipt::before, .receipt::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: radial-gradient(circle, var(--cream) 4px, transparent 5px) 0 0 / 16px 16px; }
+    .receipt::before { top: -8px; } .receipt::after { bottom: -8px; transform: rotate(180deg); }
+    .receipt-heading { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 2px dashed var(--line); }
+    .receipt-heading h3 { margin: 0; color: var(--navy); font-size: 1.25rem; }
+    .receipt-heading small { color: var(--muted); }
+    .receipt-list { display: grid; gap: 0; margin: 18px 0; }
+    .receipt-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid #eee9df; }
+    .receipt-row dt { color: var(--muted); font-size: .9rem; } .receipt-row dd { margin: 0; color: var(--navy); font-weight: 800; overflow-wrap: anywhere; word-break: break-word; }
+    .status-pill { display: inline-flex; padding: 5px 9px; border-radius: 999px; color: #6c5310; background: #fff1b5; font-size: .8rem; }
+    .complete-note { margin: 22px 0; padding: 15px; border-radius: 12px; color: var(--navy); background: #edf5ee; }
+    .complete-note strong { display: block; margin-bottom: 4px; color: var(--green); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .loading-card { display: grid; place-items: center; min-height: 390px; padding: 28px; text-align: center; }
+    .spinner { width: 56px; height: 56px; margin-bottom: 20px; border: 6px solid #ece7dd; border-top-color: var(--red); border-right-color: var(--yellow); border-radius: 50%; animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-card h2 { margin: 0; color: var(--navy); font-size: 1.3rem; }
+    .loading-card p { min-height: 2em; margin: 8px 0 0; color: var(--muted); }
+
+    .result-card { position: relative; max-width: 720px; margin: 0 auto; padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf7; text-align: center; overflow: hidden; }
+    .result-card::after { content: "FINAL"; position: absolute; right: -28px; top: 23px; padding: 6px 35px; border: 2px solid rgba(21,43,74,.08); color: rgba(21,43,74,.08); font-size: .8rem; font-weight: 900; transform: rotate(35deg); }
+    .stamp { display: inline-grid; place-items: center; min-width: 170px; min-height: 88px; margin: 5px auto 22px; padding: 14px 20px; border: 6px double var(--red); border-radius: 12px; color: var(--red); font-size: clamp(2rem, 8vw, 3.8rem); font-weight: 950; letter-spacing: .08em; line-height: 1; transform: rotate(-5deg); animation: stamp-in .45s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes stamp-in { from { opacity: 0; transform: scale(1.5) rotate(-15deg); } to { opacity: 1; transform: scale(1) rotate(-5deg); } }
+    .result-card h2 { margin: 0; color: var(--navy); font-size: 1.35rem; }
+    .result-card p { max-width: 530px; margin: 10px auto 0; color: var(--muted); }
+    .final-note { margin: 26px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--red-dark); font-weight: 850; }
+
+    .list { display: grid; gap: 13px; }
+    .list-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .list-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .list-card-top strong { color: var(--navy); } .list-card-top time { color: var(--muted); font-size: .82rem; }
+    .mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .mini-grid div { padding-top: 9px; border-top: 1px solid #eee9df; }
+    .mini-grid span { display: block; color: var(--muted); font-size: .78rem; } .mini-grid b { display: block; margin-top: 3px; color: var(--navy); overflow-wrap: anywhere; word-break: break-word; }
+    .empty { padding: 42px 18px; border: 1px dashed #c9c4b9; border-radius: 14px; color: var(--muted); background: rgba(255,255,255,.48); text-align: center; }
+    .empty strong { display: block; margin-bottom: 5px; color: var(--navy); font-size: 1.05rem; }
+
+    .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .insight { min-height: 150px; padding: 21px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .insight-label { display: block; color: var(--muted); font-size: .85rem; } .insight-value { display: block; margin-top: 13px; color: var(--navy); font-size: 1.25rem; font-weight: 900; line-height: 1.25; }
+    .insight small { display: block; margin-top: 10px; color: var(--red-dark); }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .action-card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 13px; align-items: center; }
+      .action-card .icon { grid-row: 1 / 3; margin-bottom: 0; }
+      .mini-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 22px, 1120px); }
+      header { padding-top: 20px; }
+      .official-chip { display: none; }
+      .hero-copy { padding: 24px 21px; }
+      .stats-card { padding: 19px 15px; }
+      .stat-grid { gap: 7px; }
+      .stat { min-height: 105px; padding: 11px 9px; }
+      .stat strong { font-size: 1.05rem; }
+      .stat span { font-size: .72rem; }
+      .panel { padding: 18px 14px; }
+      .panel-head { display: block; }
+      .back-link { margin-top: 10px; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .field-row { display: grid; grid-template-columns: 1fr; }
+      .receipt { padding: 22px 15px; }
+      .receipt-row { grid-template-columns: 96px 1fr; gap: 8px; }
+      .receipt-heading { display: block; }
+      .receipt-heading small { display: block; margin-top: 5px; }
+      .result-card { padding: 24px 15px; }
+      .button-row > * { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="shell">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">⚖</div>
+        <div>
+          <small>FAMILY CIVIL SERVICE</small>
+          <h1>우리 집 공식 민원센터</h1>
+        </div>
+      </div>
+      <div class="official-chip">가족생활질서위원회 · 웃음 담당</div>
+    </div>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <button class="nav-btn active" data-view="home">센터 홈</button>
+      <button class="nav-btn" data-view="status">민원 처리 현황</button>
+      <button class="nav-btn" data-view="stats">오늘의 킹받음 통계</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view active" aria-label="센터 홈">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">WELCOME TO THE HOUSEHOLD</p>
+          <p>단, 최종 결정권자는 언제나 <strong>공주</strong>입니다. 이의가 있다면… 귀엽게 말씀해 주세요.</p>
+        </div>
+        <div class="stats-card">
+          <div class="section-kicker"><span>실시간 센터 현황</span><span>※ 체감 기준</span></div>
+          <div class="stat-grid">
+            <div class="stat"><span>현재 접수 대기 민원</span><strong id="waitingCount">--건</strong></div>
+            <div class="stat"><span>평균 처리 시간</span><strong>3분 28초</strong></div>
+            <div class="stat"><span>공정성 지수</span><strong>12%</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="action-grid">
+        <button class="action-card" data-action="new">
+          <span class="icon" aria-hidden="true">✎</span><strong>민원 접수하기</strong><span>억울함을 공식 기록으로 남겨보세요</span>
+        </button>
+        <button class="action-card" data-action="status">
+          <span class="icon" aria-hidden="true">▤</span><strong>민원 처리 현황</strong><span>우리 집 사건 파일을 확인하세요</span>
+        </button>
+        <button class="action-card" data-action="stats">
+          <span class="icon" aria-hidden="true">★</span><strong>오늘의 킹받음 통계</strong><span>킹받는 순간을 모아봐요</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="chatView" class="view" aria-labelledby="chatTitle">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2 id="chatTitle">민원 접수 챗봇</h2><p>상담원에게 차근차근 상황을 알려주세요.</p></div>
+          <button class="back-link" data-view="home">센터 홈으로</button>
+        </div>
+        <div class="chat-shell">
+          <div class="chat-top"><div class="bot-avatar">공</div><div><strong>공식 민원 접수 상담원</strong><span>현재 온라인 · 공주에게 보고 가능</span></div></div>
+          <div id="chatBody" class="chat-body" aria-live="polite"></div>
+          <div id="chatControls" class="chat-controls"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="receiptView" class="view" aria-labelledby="receiptTitle">
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="receiptTitle">민원 접수 완료</h2><p>접수증을 발급했습니다. 사건 파일은 브라우저에만 보관됩니다.</p></div><button class="back-link" data-view="home">센터 홈으로</button></div>
+        <div id="receiptContent"></div>
+      </div>
+    </section>
+
+    <section id="loadingView" class="view" aria-labelledby="loadingTitle">
+      <div class="panel loading-card"><div><div class="spinner" aria-hidden="true"></div><h2 id="loadingTitle">공주의 검토실에 접속 중입니다</h2><p id="loadingText">사건 파일을 펼치는 중…</p></div></div>
+    </section>
+
+    <section id="resultView" class="view" aria-labelledby="resultTitle">
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="resultTitle">검토 결과</h2><p>사건 파일에 최종 도장을 찍었습니다.</p></div><button class="back-link" data-view="home">센터 홈으로</button></div>
+        <div id="resultContent"></div>
+      </div>
+    </section>
+
+    <section id="statusView" class="view" aria-labelledby="statusTitle">
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="statusTitle">민원 처리 현황</h2><p>지금까지 접수한 가족 사건을 한눈에 확인하세요.</p></div><button class="back-link" data-view="home">센터 홈으로</button></div>
+        <div id="statusContent"></div>
+      </div>
+    </section>
+
+    <section id="statsView" class="view" aria-labelledby="statsTitle">
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="statsTitle">오늘의 킹받음 통계</h2><p>저장된 민원 기록을 바탕으로 산출한 웃음 통계입니다.</p></div><button class="back-link" data-view="home">센터 홈으로</button></div>
+        <div id="statsContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'familyCivilComplaints';
+    const PROFILE_KEY = 'familyCivilProfile';
+    const loadingLines = [
+      '피민원인의 변명을 분석 중입니다…',
+      '가족 단톡방 기록을 검토 중입니다…',
+      '사건의 킹받음 정도를 계산 중입니다…',
+      '공주의 판결문을 준비 중입니다…',
+      '양말의 행방을 추적 중입니다…'
+    ];
+    const complaintChoices = ['물건을 아무 데나 둠', '내 물건을 허락 없이 사용함', '대답을 잘 안 함', '간식을 몰래 먹음', '지나치게 시끄러움', '기타'];
+    const angerChoices = ['살짝 킹받음', '꽤 킹받음', '매우 킹받음', '공주에게 즉시 보고해야 함'];
+    const results = [
+      { stamp: '기각', lines: ['피민원인은 해당 행위를 기억하지 못한다고 주장했습니다.', '증거 불충분으로 민원을 일단 기각합니다.'] },
+      { stamp: '재심사', lines: ['사건이 너무 킹받지만 추가 증거가 필요합니다.', '민원 상태를 재심사로 변경합니다.'] },
+      { stamp: '강력 권고', lines: ['피민원인에게 즉시 정리 및 반성할 것을 강력히 권고합니다.'] },
+      { stamp: '공주에게 이관', lines: ['본 민원은 일반적인 가족 분쟁의 범위를 넘어섰습니다.', '최종 결정권자 공주에게 사건을 이관합니다.'] }
+    ];
+
+    let complaintDraft = {};
+    let activeComplaint = null;
+    let loadingTimer;
+
+    const $ = (selector) => document.querySelector(selector);
+    const escapeText = (value) => String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+    const readComplaints = () => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    };
+    const writeComplaints = (items) => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    const formatDate = (value) => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+    const generateId = () => `FAMILY-${Math.floor(1000 + Math.random() * 9000)}`;
+    const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    function showView(name) {
+      if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
+      document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === `${name}View`));
+      document.querySelectorAll('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'status') renderStatus();
+      if (name === 'stats') renderStats();
+    }
+
+    function addBubble(text, who = 'bot') {
+      const row = document.createElement('div');
+      row.className = `bubble-row ${who === 'user' ? 'user' : ''}`;
+      const bubbleWrap = document.createElement('div');
+      const label = document.createElement('div');
+      label.className = 'bubble-label';
+      label.textContent = who === 'user' ? '민원인' : '상담원';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      bubbleWrap.append(label, bubble);
+      row.append(bubbleWrap);
+      $('#chatBody').append(row);
+      $('#chatBody').scrollTop = $('#chatBody').scrollHeight;
+    }
+
+    function setControls(html) { $('#chatControls').innerHTML = html; }
+
+    function inputStep({ question, hint, key, next }) {
+      const inputId = `input-${key}`;
+      setControls(`<p class="question">${question}</p><p class="hint">${hint}</p><div class="field-row"><input id="${inputId}" type="text" maxlength="40" autocomplete="off" placeholder="여기에 입력해주세요"><button class="primary-btn" id="submitInput">다음</button></div>`);
+      const input = document.getElementById(inputId);
+      const submit = () => {
+        const value = input.value.trim();
+        if (!value) { input.focus(); input.setAttribute('aria-invalid', 'true'); return; }
+        input.removeAttribute('aria-invalid'); complaintDraft[key] = value; addBubble(value, 'user'); next(value);
+      };
+      $('#submitInput').addEventListener('click', submit);
+      input.addEventListener('keydown', (event) => { if (event.key === 'Enter') submit(); });
+      input.focus();
+    }
+
+    function choiceStep({ question, choices, next }) {
+      setControls(`<p class="question">${question}</p><div class="choice-grid">${choices.map((choice, i) => `<button class="choice-btn" data-choice-index="${i}">${choice}</button>`).join('')}</div>`);
+      document.querySelectorAll('[data-choice-index]').forEach((button) => button.addEventListener('click', () => next(choices[Number(button.dataset.choiceIndex)])));
+    }
+
+    function startComplaint() {
+      complaintDraft = {};
+      $('#chatBody').innerHTML = '';
+      addBubble('안녕하세요. 우리 집 공식 민원센터 상담원입니다.\n민원 접수를 위해 몇 가지 질문에 답변해주세요.');
+      inputStep({ question: '민원인의 이름이나 별명을 입력해주세요.', hint: '예: 나, 서연, 억울한 사람', key: 'complainant', next: (value) => {
+        saveProfile('complainant', value);
+        addBubble('민원인 확인 완료. 다음은 피민원인 정보입니다.');
+        inputStep({ question: '피민원인의 이름이나 별명을 입력해주세요.', hint: '예: 동생, 아빠, 철수, 우리 집 막내', key: 'respondent', next: (respondent) => {
+          saveProfile('respondent', respondent);
+          addBubble('피민원인 확인 완료. 이제 사건 유형을 선택해주세요.');
+          choiceStep({ question: '어떤 민원을 접수하시겠습니까?', choices: complaintChoices, next: (type) => {
+            if (type === '기타') {
+              addBubble('기타 민원을 선택하셨습니다. 직접 내용을 적어주세요.');
+              inputStep({ question: '민원 내용을 직접 입력해주세요.', hint: '가족끼리 웃을 수 있는 내용으로 적어주세요.', key: 'customType', next: (customType) => {
+                complaintDraft.type = customType; addBubble(customType, 'user'); askAnger();
+              }});
+            } else { complaintDraft.type = type; addBubble(type, 'user'); askAnger(); }
+          }});
+        }});
+      }});
+    }
+
+    function askAnger() {
+      addBubble('마지막 질문입니다. 이 사건은 얼마나 킹받았습니까?');
+      choiceStep({ question: '이 사건은 얼마나 킹받았습니까?', choices: angerChoices, next: (anger) => {
+        complaintDraft.anger = anger; addBubble(anger, 'user'); completeComplaint();
+      }});
+    }
+
+    function completeComplaint() {
+      const record = { id: generateId(), ...complaintDraft, status: '검토 중', result: null, createdAt: new Date().toISOString() };
+      const complaints = readComplaints(); complaints.unshift(record); writeComplaints(complaints); activeComplaint = record;
+      renderReceipt(record); showView('receipt');
+    }
+
+    function renderReceipt(record) {
+      $('#receiptContent').innerHTML = `<article class="receipt"><div class="receipt-heading"><div><h3>민원 접수증</h3><small>FAMILY CIVIL SERVICE · 원본 보관용</small></div><strong>${escapeText(record.id)}</strong></div><dl class="receipt-list"><div class="receipt-row"><dt>민원 번호</dt><dd>${escapeText(record.id)}</dd></div><div class="receipt-row"><dt>민원인</dt><dd>${escapeText(record.complainant)}</dd></div><div class="receipt-row"><dt>피민원인</dt><dd>${escapeText(record.respondent)}</dd></div><div class="receipt-row"><dt>민원 유형</dt><dd>${escapeText(record.type)}</dd></div><div class="receipt-row"><dt>킹받음 정도</dt><dd>${escapeText(record.anger)}</dd></div><div class="receipt-row"><dt>담당 부서</dt><dd>가족생활질서위원회</dd></div><div class="receipt-row"><dt>현재 상태</dt><dd><span class="status-pill">${escapeText(record.status)}</span></dd></div></dl><div class="complete-note"><strong>민원이 정상적으로 접수되었습니다.</strong><span>공정하고 신속한 처리를 위해 공주에게 보고할 예정입니다.</span></div><div class="button-row"><button class="primary-btn" data-action="review">검토 결과 확인하기</button><button class="secondary-btn" data-action="new">새 민원 접수하기</button></div></article>`;
+      bindActionButtons();
+    }
+
+    function startReview() {
+      if (!activeComplaint) return;
+      showView('loading');
+      const loadingText = $('#loadingText');
+      let index = randomInt(0, loadingLines.length - 1);
+      loadingText.textContent = loadingLines[index];
+      const interval = setInterval(() => { index = (index + 1) % loadingLines.length; loadingText.textContent = loadingLines[index]; }, 500);
+      loadingTimer = setTimeout(() => { clearInterval(interval); finishReview(); }, randomInt(2200, 3000));
+    }
+
+    function finishReview() {
+      const decision = results[randomInt(0, results.length - 1)];
+      const complaints = readComplaints().map((item) => item.id === activeComplaint.id ? { ...item, status: decision.stamp, result: decision } : item);
+      writeComplaints(complaints); activeComplaint = complaints.find((item) => item.id === activeComplaint.id) || activeComplaint;
+      $('#resultContent').innerHTML = `<article class="result-card"><div class="stamp" aria-label="결과 도장">${escapeText(decision.stamp)}</div><h2>${escapeText(decision.lines[0])}</h2><p>${escapeText(decision.lines[1] || '공식 검토 결과를 위와 같이 통지합니다.')}</p><p class="final-note">본 판결에 대한 최종 결정권은 공주에게 있습니다.</p><div class="button-row" style="justify-content:center;margin-top:22px"><button class="primary-btn" data-view="status">민원 현황 보기</button><button class="secondary-btn" data-action="new">새 민원 접수하기</button></div></article>`;
+      document.querySelectorAll('#resultContent [data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
+      bindActionButtons(); showView('result');
+    }
+
+    function renderStatus() {
+      const items = readComplaints();
+      if (!items.length) { $('#statusContent').innerHTML = '<div class="empty"><strong>현재 접수된 민원이 없습니다.</strong><span>평화로운 가정이거나, 아직 신고할 용기가 부족한 상태입니다.</span></div>'; return; }
+      $('#statusContent').innerHTML = `<div class="list">${items.map((item) => `<article class="list-card"><div class="list-card-top"><strong>${escapeText(item.id)}</strong><time datetime="${escapeText(item.createdAt)}">${formatDate(item.createdAt)}</time></div><div class="mini-grid"><div><span>민원인</span><b>${escapeText(item.complainant)}</b></div><div><span>피민원인</span><b>${escapeText(item.respondent)}</b></div><div><span>민원 내용</span><b>${escapeText(item.type)}</b></div><div><span>결과 도장</span><b>${escapeText(item.result?.stamp || item.status)}</b></div></div></article>`).join('')}</div>`;
+    }
+
+    function mostCommon(items, key, fallback) {
+      if (!items.length) return fallback;
+      const counts = items.reduce((all, item) => { const value = item[key] || fallback; all[value] = (all[value] || 0) + 1; return all; }, {});
+      return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+    }
+
+    function renderStats() {
+      const items = readComplaints();
+      const empty = !items.length;
+      const angerScore = empty ? randomInt(28, 68) : items.reduce((sum, item) => sum + (angerChoices.indexOf(item.anger) + 1), 0);
+      const transferred = items.filter((item) => item.result?.stamp === '공주에게 이관').length;
+      const cards = [
+        ['가장 많이 신고된 피민원인', empty ? '아직 조사 중' : mostCommon(items, 'respondent', '아직 조사 중'), empty ? '용의자 특정 전 단계' : `${items.length}건의 기록을 분석함`],
+        ['가장 많이 접수된 민원 유형', empty ? '간식 관련 의혹' : mostCommon(items, 'type', '기록 없음'), empty ? '기본 통계 · 신뢰도 귀여움' : '가장 자주 등장한 사유'],
+        ['이번 주 총 킹받음 수치', `${angerScore}점`, empty ? '오늘의 평화 지수: 37%' : '낮을수록 평화로운 집'],
+        ['공주에게 이관된 사건 수', `${empty ? randomInt(1, 3) : transferred}건`, empty ? '공주 개입 필요성: 높음' : '최종 결정권자의 확인 대기']
+      ];
+      $('#statsContent').innerHTML = `<div class="insight-grid">${cards.map(([label, value, note]) => `<article class="insight"><span class="insight-label">${escapeText(label)}</span><strong class="insight-value">${escapeText(value)}</strong><small>${escapeText(note)}</small></article>`).join('')}</div>`;
+    }
+
+    function saveProfile(key, value) {
+      try { const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); profile[key] = value; localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch { /* localStorage unavailable: the session still works */ }
+    }
+
+    function bindActionButtons() {
+      document.querySelectorAll('[data-action="new"]').forEach((button) => { button.onclick = () => { showView('chat'); startComplaint(); }; });
+      document.querySelectorAll('[data-action="review"]').forEach((button) => { button.onclick = startReview; });
+      document.querySelectorAll('[data-action="status"]').forEach((button) => { button.onclick = () => showView('status'); });
+      document.querySelectorAll('[data-action="stats"]').forEach((button) => { button.onclick = () => showView('stats'); });
+    }
+
+    document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
+    bindActionButtons();
+    $('#waitingCount').textContent = `${randomInt(2, 14)}건`;
+  </script>
+</body>
+</html>
