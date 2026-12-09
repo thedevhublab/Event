@@ -23,7 +23,7 @@
             min-height: 100dvh;
             margin: 0;
             padding: 24px 16px;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            background: linear-gradient(135deg, #111111, #444444);
             color: white;
             font-family: 'Malgun Gothic', sans-serif;
             text-align: center;
@@ -47,11 +47,11 @@
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             backdrop-filter: blur(10px);
-            border: 2px solid #ffd700;
+            border: 2px solid #d6d6d6;
             z-index: 10;
         }
         h1 {
-            color: #ffd700;
+            color: #f2f2f2;
             font-size: clamp(1.35rem, 3vw, 1.8rem);
             line-height: 1.25;
             margin-bottom: 10px;
@@ -67,13 +67,13 @@
         /* 경품 슬롯 머신 스타일 */
         .slot-box {
             background: #ffffff;
-            color: #1a1a2e;
+            color: #222222;
             padding: 18px 10px;
             border-radius: 12px;
             font-size: clamp(1.05rem, 2.5vw, 1.3rem);
             font-weight: bold;
             margin: 15px 0;
-            border: 3px solid #ffaa00;
+            border: 3px solid #a6a6a6;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
             min-height: 30px;
             display: flex;
@@ -84,7 +84,7 @@
         }
         .prize-list {
             font-size: clamp(0.8rem, 1.8vw, 0.95rem);
-            color: #ffd700;
+            color: #f2f2f2;
             background: rgba(0, 0, 0, 0.3);
             padding: 10px;
             border-radius: 10px;
@@ -96,12 +96,12 @@
             min-height: 54px;
             font-size: clamp(1rem, 2.5vw, 1.2rem);
             font-weight: bold;
-            color: #1a1a2e;
-            background: linear-gradient(to right, #ffd700, #ffaa00);
+            color: #1a1a1a;
+            background: linear-gradient(to right, #f5f5f5, #bdbdbd);
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
             animation: pulse 1.5s infinite;
             width: 100%;
             touch-action: manipulation;
@@ -124,7 +124,7 @@
         }
         .prize-box {
             background: #fff;
-            color: #d32f2f;
+            color: #222222;
             padding: 20px;
             border-radius: 15px;
             margin-top: 15px;
@@ -136,7 +136,7 @@
         }
         .small-note {
             font-size: 0.85rem;
-            color: #ffeb3b;
+            color: #d9d9d9;
             margin-top: 15px;
             line-height: 1.4;
         }
@@ -250,7 +250,7 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ffd700', '#00f5d4', '#00bbf9'];
+            const colors = ['#ffffff', '#dddddd', '#bbbbbb', '#999999', '#777777', '#555555'];
             const particles = [];
 
             for (let i = 0; i < 150; i++) {
@@ -311,7 +311,7 @@
                 clearInterval(fastSpin);
                 card.classList.remove('shake');
                 slotContainer.style.display = 'none';
-                document.body.style.background = "linear-gradient(135deg, #ff416c, #ff4b2b)";
+                document.body.style.background = "linear-gradient(135deg, #555555, #222222)";
                 
                 fireConfetti();
 
