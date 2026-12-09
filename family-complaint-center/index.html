@@ -74,7 +74,8 @@
     .hero-copy { padding: clamp(22px, 5vw, 48px); border-radius: var(--radius); color: #fff; background: var(--navy); box-shadow: var(--shadow); overflow: hidden; position: relative; }
     .hero-copy::after { content: "공주 결재 대기"; position: absolute; right: -18px; bottom: 24px; padding: 11px 20px; color: rgba(255,255,255,.15); border: 3px solid rgba(255,255,255,.13); border-radius: 8px; transform: rotate(-12deg); font-size: 1.1rem; font-weight: 900; }
     .eyebrow { margin: 0 0 10px; color: var(--yellow); font-size: .82rem; font-weight: 850; letter-spacing: .12em; }
-    .hero p { position: relative; z-index: 1; max-width: 520px; margin: 18px 0 0; color: #dfe9f3; font-size: 1.05rem; }
+    .hero p { position: relative; z-index: 1; max-width: 520px; margin: 18px 0 0; color: #dfe9f3; font-size: 1.05rem; line-height: 1.65; }
+    .decision-note span { display: block; margin-top: 4px; }
 
     .stats-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
     .section-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; color: var(--navy); font-size: .84rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
@@ -181,7 +182,9 @@
       .shell { width: min(100% - 22px, 1120px); }
       header { padding-top: 20px; }
       .official-chip { display: none; }
-      .hero-copy { padding: 24px 21px; }
+      .hero-copy { min-height: 204px; padding: 24px 21px 76px; }
+      .hero-copy::after { right: 12px; bottom: 14px; padding: 7px 11px; font-size: .78rem; }
+      .hero p { max-width: none; font-size: .98rem; line-height: 1.7; }
       .stats-card { padding: 19px 15px; }
       .stat-grid { gap: 7px; }
       .stat { min-height: 105px; padding: 11px 9px; }
@@ -226,7 +229,7 @@
       <div class="hero">
         <div class="hero-copy">
           <p class="eyebrow">WELCOME TO THE HOUSEHOLD</p>
-          <p>단, 최종 결정권자는 언제나 <strong>공주</strong>입니다.<br>이의가 있다면… 귀엽게 말씀해 주세요.</p>
+          <p class="decision-note">단, 최종 결정권자는 언제나 <strong>공주</strong>입니다.<span>이의가 있다면… 귀엽게 말씀해 주세요.</span></p>
         </div>
         <div class="stats-card">
           <div class="section-kicker"><span>실시간 센터 현황</span><span>※ 체감 기준</span></div>
