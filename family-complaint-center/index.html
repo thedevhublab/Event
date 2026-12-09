@@ -415,10 +415,10 @@
       addBubble('안녕하세요.\n우리 집 공식 민원센터\n공주 상담원입니다.\n민원 접수를 위해 몇 가지 질문에 답변해주세요.');
       inputStep({ question: '민원인의 이름이나 별명을 입력해주세요.', hint: '예: 나, 수팔, 공주, 똥개', key: 'complainant', next: (value) => {
         saveProfile('complainant', value);
-        addBubble('민원인 확인 완료. 다음은 피민원인 정보입니다.');
+        addBubble('민원인 확인 완료.\n다음은 피민원인 정보입니다.');
         inputStep({ question: '피민원인의 이름이나 별명을 입력해주세요.', hint: '예: 수팔똥개, 철수, 백설공주, 신데렐라, 돌맹이', key: 'respondent', next: (respondent) => {
           saveProfile('respondent', respondent);
-          addBubble('피민원인 확인 완료. 이제 사건 유형을 선택해주세요.');
+          addBubble('피민원인 확인 완료.\n이제 사건 유형을 선택해주세요.');
           choiceStep({ question: '어떤 민원을 접수하시겠습니까?', choices: complaintChoices, next: (type) => {
             if (type === '기타') {
               addBubble('기타 민원을 선택하셨습니다. 직접 내용을 적어주세요.');
