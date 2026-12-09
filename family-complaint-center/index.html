@@ -103,7 +103,8 @@
 
     .chat-shell { max-width: 760px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #f7f5ef; }
     .chat-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; color: #fff; background: var(--navy); }
-    .bot-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--navy); background: var(--yellow); font-weight: 900; }
+    .bot-avatar { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.78); border-radius: 50%; overflow: hidden; background: var(--yellow); box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+    .bot-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .chat-top strong { display: block; font-size: .95rem; }
     .chat-top span { display: block; color: #bdd1e5; font-size: .75rem; }
     .chat-body { display: grid; gap: 17px; min-height: 250px; max-height: 58vh; padding: 22px 18px; overflow: auto; }
@@ -261,7 +262,7 @@
           <button class="back-link" data-view="home">센터 홈으로</button>
         </div>
         <div class="chat-shell">
-          <div class="chat-top"><div class="bot-avatar">공</div><div><strong>공주 상담원</strong><span>현재 온라인 · 공주에게 보고 가능</span></div></div>
+          <div class="chat-top"><div class="bot-avatar"><img src="assets/rapunzel-counselor.png" alt="공주 프로필"></div><div><strong>공주 상담원</strong><span>현재 온라인 · 공주에게 보고 가능</span></div></div>
           <div id="chatBody" class="chat-body" aria-live="polite"></div>
           <div id="chatControls" class="chat-controls"></div>
         </div>
@@ -359,7 +360,7 @@
       const bubbleWrap = document.createElement('div');
       const label = document.createElement('div');
       label.className = 'bubble-label';
-      label.textContent = who === 'user' ? '민원인' : '상담원';
+      label.textContent = who === 'user' ? '민원인' : '공주';
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       bubble.textContent = text;
