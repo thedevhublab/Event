@@ -215,7 +215,7 @@
           <h1>우리 집 공식 민원센터</h1>
         </div>
       </div>
-      <div class="official-chip">가족생활질서위원회 · 웃음 담당</div>
+      <div class="official-chip">가족생활질서위원회</div>
     </div>
     <nav class="main-nav" aria-label="주요 메뉴">
       <button class="nav-btn active" data-view="home">센터 홈</button>
@@ -452,7 +452,7 @@
 
     function renderStatus() {
       const items = readComplaints();
-      if (!items.length) { $('#statusContent').innerHTML = '<div class="empty"><strong>현재 접수된 민원이 없습니다.</strong><span>평화로운 가정이거나, 아직 신고할 용기가 부족한 상태입니다.</span></div>'; return; }
+      if (!items.length) { $('#statusContent').innerHTML = '<div class="empty"><strong>현재 접수된 민원이 없습니다.</strong><span>아직 신고할 용기가 부족한 상태입니다.</span></div>'; return; }
       $('#statusContent').innerHTML = `<div class="list">${items.map((item) => `<article class="list-card"><div class="list-card-top"><strong>${escapeText(item.id)}</strong><time datetime="${escapeText(item.createdAt)}">${formatDate(item.createdAt)}</time></div><div class="mini-grid"><div><span>민원인</span><b>${escapeText(item.complainant)}</b></div><div><span>피민원인</span><b>${escapeText(item.respondent)}</b></div><div><span>민원 내용</span><b>${escapeText(item.type)}</b></div><div><span>결과 도장</span><b>${escapeText(item.result?.stamp || item.status)}</b></div></div></article>`).join('')}</div>`;
     }
 
