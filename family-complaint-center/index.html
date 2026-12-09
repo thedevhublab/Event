@@ -111,6 +111,7 @@
     .bubble-row { display: flex; gap: 9px; align-items: flex-end; animation: bubble-in .3s ease both; }
     .bubble-row.user { justify-content: flex-end; }
     .bubble { width: fit-content; max-width: min(88%, 580px); padding: 12px 15px; border-radius: 16px 16px 16px 4px; color: var(--ink); background: #fff; box-shadow: 0 3px 10px rgba(21,43,74,.07); white-space: pre-line; }
+    .bubble-row:not(.user) > div { width: min(88%, 580px); min-width: 0; }
     .bubble-row.user > div { display: flex; flex-direction: column; align-items: flex-end; width: min(88%, 580px); min-width: 0; }
     .user .bubble { border-radius: 16px 16px 4px 16px; color: #fff; background: var(--navy-2); }
     .bubble-label { margin-bottom: 4px; color: var(--red); font-size: .72rem; font-weight: 850; }
@@ -422,7 +423,7 @@
           addBubble('피민원인 확인 완료.\n이제 사건 유형을 선택해주세요.');
           choiceStep({ question: '어떤 민원을 접수하시겠습니까?', choices: complaintChoices, next: (type) => {
             if (type === '기타') {
-              addBubble('기타 민원을 선택하셨습니다. 직접 내용을 적어주세요.');
+              addBubble('기타 민원을 선택하셨습니다.\n직접 내용을 적어주세요.');
               inputStep({ question: '민원 내용을 직접 입력해주세요.', hint: '', key: 'customType', next: (customType) => {
                 complaintDraft.type = customType; addBubble(customType, 'user'); askAnger();
               }});
