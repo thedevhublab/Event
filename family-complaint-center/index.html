@@ -141,8 +141,9 @@
     .receipt-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid #eee9df; }
     .receipt-row dt { color: var(--muted); font-size: .9rem; } .receipt-row dd { margin: 0; color: var(--navy); font-weight: 800; overflow-wrap: anywhere; word-break: break-word; }
     .status-pill { display: inline-flex; padding: 5px 9px; border-radius: 999px; color: #6c5310; background: #fff1b5; font-size: .8rem; }
-    .complete-note { margin: 22px 0; padding: 15px; border-radius: 12px; color: var(--navy); background: #edf5ee; }
-    .complete-note strong { display: block; margin-bottom: 4px; color: var(--green); }
+    .complete-note { margin: 22px 0; padding: 16px 18px; border-radius: 12px; color: var(--navy); background: #edf5ee; text-align: center; line-height: 1.6; }
+    .complete-note strong { display: block; margin-bottom: 6px; color: var(--green); }
+    .complete-note span { display: block; max-width: 32rem; margin: 0 auto; }
     .button-row { display: flex; flex-wrap: wrap; gap: 9px; }
 
     .loading-card { display: grid; place-items: center; min-height: 390px; padding: 28px; text-align: center; }
@@ -202,6 +203,7 @@
       .receipt-row { grid-template-columns: 96px 1fr; gap: 8px; }
       .receipt-heading { display: block; }
       .receipt-heading small { display: block; margin-top: 5px; }
+      .complete-note { padding: 16px 13px; }
       .result-card { padding: 24px 15px; }
       .button-row > * { flex: 1 1 100%; }
     }
