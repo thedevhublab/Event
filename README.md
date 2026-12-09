@@ -14,16 +14,19 @@
 | 페이지 | 주소 |
 | --- | --- |
 | Gift Lotto | https://thedevhublab.github.io/Event/gift/lotto |
+| 우리 집 공식 민원센터 | https://thedevhublab.github.io/Event/family-complaint-center |
 
 ## 폴더 구조
 
 ```text
 event/
 ├── README.md
-└── gift/
+├── gift/
     └── lotto/
         ├── README.md
         └── index.html
+└── family-complaint-center/
+    └── index.html
 ```
 
 ## 로컬에서 확인하기
